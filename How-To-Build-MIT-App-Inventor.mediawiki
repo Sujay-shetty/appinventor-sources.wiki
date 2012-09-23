@@ -15,7 +15,7 @@ Building and deploying an App Inventor server can be done using MacOS or GNU/Lin
 
 
 ===== 1.2 Hosting your service on App Engine, or running it locally =====
-App Inventor is a Java service built on [http://code.google.com/appengine/ Google][http://code.google.com/appengine/  ][http://code.google.com/appengine/ App][http://code.google.com/appengine/  ][http://code.google.com/appengine/ Engine]. As with any App Engine service, you can deploy your App Inventor service to Google’s App Engine infrastructure at appspot.com, so that anyone on the Web can access it, provided you give them permission. If you are planning to do that, we suggest that you get some experience with App Engine and with Java App Engine services in Java. Google provides tutorials that show you how to install App Engine for Java and create simple services.
+App Inventor is a Java service built on [http://code.google.com/appengine Google AppEngine]. As with any App Engine service, you can deploy your App Inventor service to Google’s App Engine infrastructure at appspot.com, so that anyone on the Web can access it, provided you give them permission. If you are planning to do that, we suggest that you get some experience with App Engine and with Java App Engine services in Java. Google provides tutorials that show you how to install App Engine for Java and create simple services.
 
 
 You can also can run the App Inventor service on your local machine using the App Engine “dev server” for personal testing and debugging. It is also possible to make your dev server available to small numbers of users on your local network, but the developer server is not designed to handle large loads, and we do not recommend using it to provide reliable App Inventor service to more than a handful of users.
@@ -53,16 +53,15 @@ Before starting to work with App Inventor, you’ll need following software:
 
 These should all be standardly included with the Mac OS. In addition, you’ll need
 
-* Git: We suggest that you manage your source code using the '''git''' distributed revision control system. Most Linux distributions come with Git you can also download and build it from [http://git-scm.com/ http][http://git-scm.com/ ://][http://git-scm.com/ git][http://git-scm.com/ -][http://git-scm.com/ scm][http://git-scm.com/ .][http://git-scm.com/ com].
-* Google AppEngine Java SDK. Get and install the Java version of the SDK from [https://developers.google.com/appengine/downloads https][https://developers.google.com/appengine/downloads ://][https://developers.google.com/appengine/downloads developers][https://developers.google.com/appengine/downloads .][https://developers.google.com/appengine/downloads google][https://developers.google.com/appengine/downloads .][https://developers.google.com/appengine/downloads com][https://developers.google.com/appengine/downloads /][https://developers.google.com/appengine/downloads appengine][https://developers.google.com/appengine/downloads /][https://developers.google.com/appengine/downloads downloads]. Make a note of the folder where you install it. We’ll refer to this folder as the '''''appengine SDK folder''''' in the instructions below. (If you are planning to do some development using Eclipse and the Android plugin, you can install the SDK directly from the plugin).
+* Git: We suggest that you manage your source code using the '''git''' distributed revision control system. Most Linux distributions come with Git you can also download and build it from [http://git-scm.com/].
+* Google AppEngine Java SDK. Get and install the Java version of the SDK from [https://developers.google.com/appengine/downloads]. Make a note of the folder where you install it. We’ll refer to this folder as the '''''appengine SDK folder''''' in the instructions below. (If you are planning to do some development using Eclipse and the Android plugin, you can install the SDK directly from the plugin).
 
 ===== 2.2 The App Inventor source code =====
 The App Inventor source code is available as Free and Open Source Software that you can download. Once you’ve installed the other software above, you can clone a git repository of the source code by running the following git command from a shell:
 
-git clone [http://github.com/mit-cml/app-inventor http][http://github.com/mit-cml/app-inventor ://][http://github.com/mit-cml/app-inventor github][http://github.com/mit-cml/app-inventor .][http://github.com/mit-cml/app-inventor com][http://github.com/mit-cml/app-inventor /][http://github.com/mit-cml/app-inventor mit][http://github.com/mit-cml/app-inventor -][http://github.com/mit-cml/app-inventor cml][http://github.com/mit-cml/app-inventor /][http://github.com/mit-cml/app-inventor app][http://github.com/mit-cml/app-inventor -][http://github.com/mit-cml/app-inventor inventor]
+git clone [https://github.com/mit-cml/app-inventor]
 
 This will create a folder named “app-inventor” where the sources (and a copy of the repository) will reside.
-
 
 We’ll refer to this folder throughout the rest of these instructions as '''''the appinventor parent folder''.''' The appinventor parent folder also contains a file called ''sample-.gitignore''. This file should be copied to another file simply named ''.gitignore'' which will keep generated files from being added to the git index (note that the file will be hidden in the finder and terminal after renaming. You can view it passing the flag ''-a'' to the ''ls'' command: ''ls -al'').
 
@@ -168,9 +167,7 @@ This section describes how to build and run the App Inventor service on machines
 ===== 4.1 Setting up your GNU/Linux system: Required software =====
 Before starting with App Inventor, make sure your server includes the following software:
 
-* Java: We have tested build using Sun Java 6. Other versions might work, but we haven’t tested these. We recommend using Sun Java as opposed to OpenJDK. Feel free to experiment with OpenJDK for building App Inventor, but there may be incompatibilities. In particular, when you are using App Inventor to create apps, the Blocks Editor will not work under OpenJDK due to the fact that the needed utility to sign jar files “''jarsigner''” is not provided with OpenJDK. Once you’ve installed Java, check that Java and Java Web Start both work by trying the standard App Inventor “test your Java configuration” tests at
-
-[http://beta.appinventor.mit.edu/learn/setup/index.html http][http://beta.appinventor.mit.edu/learn/setup/index.html ://][http://beta.appinventor.mit.edu/learn/setup/index.html beta][http://beta.appinventor.mit.edu/learn/setup/index.html .][http://beta.appinventor.mit.edu/learn/setup/index.html appinventor][http://beta.appinventor.mit.edu/learn/setup/index.html .][http://beta.appinventor.mit.edu/learn/setup/index.html mit][http://beta.appinventor.mit.edu/learn/setup/index.html .][http://beta.appinventor.mit.edu/learn/setup/index.html edu][http://beta.appinventor.mit.edu/learn/setup/index.html /][http://beta.appinventor.mit.edu/learn/setup/index.html learn][http://beta.appinventor.mit.edu/learn/setup/index.html /][http://beta.appinventor.mit.edu/learn/setup/index.html setup][http://beta.appinventor.mit.edu/learn/setup/index.html /][http://beta.appinventor.mit.edu/learn/setup/index.html index][http://beta.appinventor.mit.edu/learn/setup/index.html .][http://beta.appinventor.mit.edu/learn/setup/index.html html]. If this doesn’t work, you might need to reinstall Java.
+* Java: We have tested build using Sun Java 6. Other versions might work, but we haven’t tested these. We recommend using Sun Java as opposed to OpenJDK. Feel free to experiment with OpenJDK for building App Inventor, but there may be incompatibilities. In particular, when you are using App Inventor to create apps, the Blocks Editor will not work under OpenJDK due to the fact that the needed utility to sign jar files “''jarsigner''” is not provided with OpenJDK. Once you’ve installed Java, check that Java and Java Web Start both work by trying the standard App Inventor “test your Java configuration” tests at [http://beta.appinventor.mit.edu/learn/setup/index.html]. If this doesn’t work, you might need to reinstall Java.
 
 * Apache ant: You may need to install Apache ant, or you may need to update your installed version to 1.8.1 or 1.8.2. Check your version.
 * bash: You should be running bash as your shell. To make ant work more conveniently, under GNU/Linux, add the following to your .bashrc file, making the necessary changes to reflect the actual directories where you’ve installed Java and ant:
@@ -182,9 +179,9 @@ export JAVA_HOME<nowiki>=/</nowiki>usr/local/buildtools/java/jdk
 export PATH<nowiki>=${</nowiki>PATH}:${ANT_HOME}/bin
 
 
-* git: We suggest that you manage your source code using the '''git''' distributed version control system. You can find an appropriate distribution at [http://git-scm.com./ http][http://git-scm.com./ ://][http://git-scm.com./ git][http://git-scm.com./ -][http://git-scm.com./ scm][http://git-scm.com./ .][http://git-scm.com./ com][http://git-scm.com./ . ][http://git-scm.com./ Many][http://git-scm.com./  ][http://git-scm.com./ Linux][http://git-scm.com./  ][http://git-scm.com./ distributions][http://git-scm.com./  ][http://git-scm.com./ also][http://git-scm.com./  ][http://git-scm.com./ come][http://git-scm.com./  ][http://git-scm.com./ with][http://git-scm.com./  ][http://git-scm.com./ git][http://git-scm.com./  ][http://git-scm.com./ as][http://git-scm.com./  ][http://git-scm.com./ part][http://git-scm.com./  ][http://git-scm.com./ of][http://git-scm.com./  ][http://git-scm.com./ the][http://git-scm.com./  ][http://git-scm.com./ distribution][http://git-scm.com./ .]
+* git: We suggest that you manage your source code using the '''git''' distributed version control system. You can find an appropriate distribution at [http://git-scm.com].
 
-* Google AppEngine Java SDK. Get and install the latest Java version of the SDK from [http://google.com/appengine/downloads.html google][http://google.com/appengine/downloads.html .][http://google.com/appengine/downloads.html com][http://google.com/appengine/downloads.html /][http://google.com/appengine/downloads.html appengine][http://google.com/appengine/downloads.html /][http://google.com/appengine/downloads.html downloads][http://google.com/appengine/downloads.html .][http://google.com/appengine/downloads.html html]. 
+* Google AppEngine Java SDK. Get and install the latest Java version of the SDK from [http://google.com/appengine/downloads.html]. 
 
 ===== 4.2 Building App Inventor and Launching it on your local machine (GNU/Linux) =====
 Once you have the required software installed, the steps for getting the source code, building App Inventor, and launching it on your local machine for testing and development are the same as for MacOS described above.
@@ -278,10 +275,9 @@ The instructions here assume that, as described above in sections 2 and 3, you�
 Here are some things to keep in mind about deploying on App Engine. These considerations are especially important if you are going to provide the system as a service for others to use, rather than just for personal experimentation.
 
 ===== 6.1.1 App Engine hosting; getting an Application ID =====
-App Inventor runs as a Java web service on[http://code.google.com/appengine/  ][http://code.google.com/appengine/ Google][http://code.google.com/appengine/  ][http://code.google.com/appengine/ App][http://code.google.com/appengine/  ][http://code.google.com/appengine/ Engine]. As with any App Engine service, you deploy App Inventor as a hosted service on Google’s infrastructure at appspot.com. 
+App Inventor runs as a Java web service on [http://code.google.com/appengine/ Google App Engine]. As with any App Engine service, you deploy App Inventor as a hosted service on Google’s infrastructure at appspot.com. 
 
-The instructions below are self-contained. But if you are going to be hosting a service for others, we strongly recommend that you get some experience with App Engine and Java App Engine services. There are several tutorials on the Google App Engine site that describe how to [https://developers.google.com/appengine/docs/java/gettingstarted/ get][https://developers.google.com/appengine/docs/java/gettingstarted/  ][https://developers.google.com/appengine/docs/java/gettingstarted/ started].
-
+The instructions below are self-contained. But if you are going to be hosting a service for others, we strongly recommend that you get some experience with App Engine and Java App Engine services. There are several tutorials on the Google App Engine site that describe how to [https://developers.google.com/appengine/docs/java/gettingstarted/ get started].
 
 You’ll need to create an application on Google App Engine to run your App Inventor service, and register an ''application id'' for it. You can learn how to do this from the App Engine [https://developers.google.com/appengine/docs/java/gettingstarted/uploading tutorials].
 
@@ -526,54 +522,44 @@ It has been tested (build the source code, start the dev server and the build se
 
 '''Software'''
 
-1. Ant ([http://ant.apache.org/bindownload.cgi  ][http://ant.apache.org/bindownload.cgi http][http://ant.apache.org/bindownload.cgi ://][http://ant.apache.org/bindownload.cgi ant][http://ant.apache.org/bindownload.cgi .][http://ant.apache.org/bindownload.cgi apache][http://ant.apache.org/bindownload.cgi .][http://ant.apache.org/bindownload.cgi org][http://ant.apache.org/bindownload.cgi /][http://ant.apache.org/bindownload.cgi bindownload][http://ant.apache.org/bindownload.cgi .][http://ant.apache.org/bindownload.cgi cgi] )
+1. Ant ([http://ant.apache.org/bindownload.cgi])
 
 a. You might need to add Ant to Windows System Variables
 
 (For Windows 7, My Computer - Properties - Advanced System Settings - Environment Variables - System Variable)
 
-
-2. GitHub ([https://github.com/ https][https://github.com/ ://][https://github.com/ github][https://github.com/ .][https://github.com/ com][https://github.com/ /])
+2. GitHub ([https://github.com/])
 
 a. You might need to add git to the Windows System Variables
 
 b. After installed the Github, you can clone the App Inventor source code from here.
 
 
-3. AppEngine SDK ([https://developers.google.com/appengine/downloads  ][https://developers.google.com/appengine/downloads https][https://developers.google.com/appengine/downloads ://][https://developers.google.com/appengine/downloads developers][https://developers.google.com/appengine/downloads .][https://developers.google.com/appengine/downloads google][https://developers.google.com/appengine/downloads .][https://developers.google.com/appengine/downloads com][https://developers.google.com/appengine/downloads /][https://developers.google.com/appengine/downloads appengine][https://developers.google.com/appengine/downloads /][https://developers.google.com/appengine/downloads downloads] )
+3. AppEngine SDK ([https://developers.google.com/appengine/downloads])
 
 a. The current supported version for MIT App Inventor is 1.6.4.1.
 
-
-4. Android SDK ([http://developer.android.com/sdk/index.html  ][http://developer.android.com/sdk/index.html http][http://developer.android.com/sdk/index.html ://][http://developer.android.com/sdk/index.html developer][http://developer.android.com/sdk/index.html .][http://developer.android.com/sdk/index.html android][http://developer.android.com/sdk/index.html .][http://developer.android.com/sdk/index.html com][http://developer.android.com/sdk/index.html /][http://developer.android.com/sdk/index.html sdk][http://developer.android.com/sdk/index.html /][http://developer.android.com/sdk/index.html index][http://developer.android.com/sdk/index.html .][http://developer.android.com/sdk/index.html html] )
+4. Android SDK ([http://developer.android.com/sdk/index.html])
 
 a. Recommend to use the installer version
-
 
 '''Notes:'''
 
 The links are updated as 05/31/2012, so the links might change in the future.
 
-
 When running from the Command Prompt, one might need to make sure there is no space between any letters in the directory. If there is, you need to change the directory, or get a new account name without a single space (Windows 7 doesn’t support to change the account name).
-
 
 Please note that the default directory will be C:\Program File\xxx, and the there is a space between the word Program and File. The recommended installation path will be a direct sub-folder in the C:\. If you follows this path, and you have existing Java JRE or JDK installed, you need to uninstall them and then do the installation, or add the new variable path to the “Path” variable under the System Variables.
 
-
 Finally, you need to check whether all the required variables are set properly by entering “set” into the command prompt. If they are not, you might need to double check that you make the change using the admin account, or reboot the OS (in some rare cases).
-
 
 '''Building'''
 
 There is no change if you change the source code correctly above. You might want to double check the JAVA_HOME by enter the command “echo %JAVA_HOME% “ to the command prompt. There are many compiling errors related to this issue.
 
-
 During the building process, you might encounter some warning, or notes which show the directories have backward slashes attached to it. This won’t affect anything, we can fix that by couple changes of the source code. We leave it as it since we want to minimize the code modifications.
 
-
 If you do see some errors, or failures during the building process, go back to double check the source code and do a “ant clean” before you do the next “ant”.
-
 
 '''Launching'''
 
