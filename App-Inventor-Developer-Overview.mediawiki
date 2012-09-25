@@ -1,0 +1,283 @@
+===== App Inventor Developer Overview =====
+Ellen Spertus (spertus@google.com)
+
+
+This document provides a high-level overview of the App Inventor source code, including the toolkits and libraries on which App Inventor depends, the different sub-projects within App Inventor, and information flow during the build process and execution. 
+
+
+[#h.nle038mj9f6 App][#h.nle038mj9f6  ][#h.nle038mj9f6 Inventor][#h.nle038mj9f6  ][#h.nle038mj9f6 Developer][#h.nle038mj9f6  ][#h.nle038mj9f6 Overview]
+
+[#h.qnl6dtkun7wk 1. ][#h.qnl6dtkun7wk Background]
+
+[#h.dsdgeetho61v Google][#h.dsdgeetho61v  ][#h.dsdgeetho61v Web][#h.dsdgeetho61v  ][#h.dsdgeetho61v Toolkit]
+
+[#h.ls2wvjocsg5s Google][#h.ls2wvjocsg5s  ][#h.ls2wvjocsg5s App][#h.ls2wvjocsg5s  ][#h.ls2wvjocsg5s Engine]
+
+[#h.lmgztfj20tpr Android]
+
+[#h.y61pvven2nzw Scheme][#h.y61pvven2nzw /][#h.y61pvven2nzw Kawa]
+
+[#h.ve9yf9mj5b4g 2. ][#h.ve9yf9mj5b4g App][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g Inventor][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g projects][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g and][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g directories]
+
+[#h.9j38kgob3bke 3. ][#h.9j38kgob3bke Component][#h.9j38kgob3bke  ][#h.9j38kgob3bke Information][#h.9j38kgob3bke  ][#h.9j38kgob3bke Files]
+
+[#h.qrag50sy5put simple][#h.qrag50sy5put _][#h.qrag50sy5put components][#h.qrag50sy5put .][#h.qrag50sy5put json]
+
+[#h.s87ri4bg520z simple][#h.s87ri4bg520z _][#h.s87ri4bg520z components][#h.s87ri4bg520z .][#h.s87ri4bg520z txt]
+
+[#h.sr5bz0f000fx simple][#h.sr5bz0f000fx _][#h.sr5bz0f000fx components][#h.sr5bz0f000fx _][#h.sr5bz0f000fx permissions][#h.sr5bz0f000fx .][#h.sr5bz0f000fx json]
+
+[#h.jyzlig3p84ps ya][#h.jyzlig3p84ps _][#h.jyzlig3p84ps lang][#h.jyzlig3p84ps _][#h.jyzlig3p84ps def][#h.jyzlig3p84ps .][#h.jyzlig3p84ps xml]
+
+[#h.e84136xy47m1 component][#h.e84136xy47m1 -][#h.e84136xy47m1 doc][#h.e84136xy47m1 .][#h.e84136xy47m1 html]
+
+[#h.9t9f25eiao57 4. ][#h.9t9f25eiao57 External][#h.9t9f25eiao57  ][#h.9t9f25eiao57 Libraries]
+
+[#h.2pxgl5cxjwth 5. ][#h.2pxgl5cxjwth Programming][#h.2pxgl5cxjwth  ][#h.2pxgl5cxjwth Style]
+
+
+===== 1. Background =====
+===== Google Web Toolkit  =====
+[https://developers.google.com/web-toolkit/overview Google][https://developers.google.com/web-toolkit/overview  ][https://developers.google.com/web-toolkit/overview Web][https://developers.google.com/web-toolkit/overview  ][https://developers.google.com/web-toolkit/overview Toolkit][https://developers.google.com/web-toolkit/overview  (][https://developers.google.com/web-toolkit/overview GWT][https://developers.google.com/web-toolkit/overview )] allows programmers to write client-server applications in Java without worrying about the details of remote procedure calls (RPCs) except for providing explicit callbacks for RPCs (one for a successful call, one for failure). GWT compiles the client code into JavaScript, which runs within a web browser, and the RPCs run as Java code on the server, with communication done via HTTP. The reader is advised to [https://developers.google.com/web-toolkit/doc/latest/DevGuide learn][https://developers.google.com/web-toolkit/doc/latest/DevGuide  ][https://developers.google.com/web-toolkit/doc/latest/DevGuide about][https://developers.google.com/web-toolkit/doc/latest/DevGuide  ][https://developers.google.com/web-toolkit/doc/latest/DevGuide GWT] before delving into the portion of App Inventor that runs in, or responds to requests from, the user’s browser.
+
+===== Google App Engine =====
+[http://code.google.com/appengine/ Google][http://code.google.com/appengine/  ][http://code.google.com/appengine/ App][http://code.google.com/appengine/  ][http://code.google.com/appengine/ Engine] (GAE) is a cloud-computing platform that enables programs written in Java (or Python) to run and maintain data on Google servers. The original internal version of App Inventor was built directly on proprietary Google infrastructure but, for the open source release, was rewritten to use GAE, using the third-party [http://code.google.com/p/objectify-appengine/ Objectify] datastore API.
+
+
+GWT and GAE play well together, where a GWT server can run on a GAE server. This is how App Inventor works, as shown in Figure 1.
+
+
+<center>[[Image:]]</center>
+
+<center>Figure 1: The App Inventor client and server are created with GWT, which converts the front-end code into JavaScript, which is run with the GWT client library in the user’s browser. The back-end runs on the GWT server library as a Google App Engine service, using the third-party Objectify API for data storage.</center>
+
+===== Android =====
+If you’ve never written an Android application before and if you’re going to work on components, the [http://developer.android.com/resources/tutorials/hello-world.html Hello][http://developer.android.com/resources/tutorials/hello-world.html , ][http://developer.android.com/resources/tutorials/hello-world.html World][http://developer.android.com/resources/tutorials/hello-world.html  ][http://developer.android.com/resources/tutorials/hello-world.html tutorial] is a good way to get started.
+
+===== Scheme/Kawa =====
+[http://www.gnu.org/software/kawa/ Kawa] is a free implementation of [http://en.wikipedia.org/wiki/Scheme_(programming_language) Scheme] that compiles to Java byte code, which can be converted by the tool dx into [http://en.wikipedia.org/wiki/Dalvik_(software) Dalvik][http://en.wikipedia.org/wiki/Dalvik_(software)  ][http://en.wikipedia.org/wiki/Dalvik_(software) bytecode]. We use Scheme as the internal representation of users’ programs, and part of [http://code.google.com/p/app-inventor-releases/source/browse/appinventor/buildserver/src/com/google/appinventor/buildserver/resources/runtime.scm the][http://code.google.com/p/app-inventor-releases/source/browse/appinventor/buildserver/src/com/google/appinventor/buildserver/resources/runtime.scm  ][http://code.google.com/p/app-inventor-releases/source/browse/appinventor/buildserver/src/com/google/appinventor/buildserver/resources/runtime.scm runtime][http://code.google.com/p/app-inventor-releases/source/browse/appinventor/buildserver/src/com/google/appinventor/buildserver/resources/runtime.scm  ][http://code.google.com/p/app-inventor-releases/source/browse/appinventor/buildserver/src/com/google/appinventor/buildserver/resources/runtime.scm library] is written in Scheme. These get compiled down to byte code and linked with our components library (written in Java) and external libraries (written in Java and C/C++) by the buildserver.
+
+===== 2. App Inventor projects and directories =====
+The App Inventor distribution consists of the following subdirectories, the first seven of which contain source code for sub-projects:
+
+* '''aiphoneapp''': the interpreter that runs on the mobile device or emulator when it is connected to a computer running App Inventor.
+* '''appengine''': the GWT application that provides the Designer JavaScript code to the client browser and provides supporting server-side functionality, such as storing and retrieving projects and issuing compile requests to the buildserver. For more information about the front end, see [https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit App][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit Inventor][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit Browser][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit Client].
+* '''blockseditor''': the Blocks Editor, which runs through JNLP on the client.
+* '''blockslib''': library code (descended from the [http://education.mit.edu/openblocks MIT][http://education.mit.edu/openblocks  ][http://education.mit.edu/openblocks Open][http://education.mit.edu/openblocks  ][http://education.mit.edu/openblocks Blocks][http://education.mit.edu/openblocks  ][http://education.mit.edu/openblocks library]), used by both blockseditor and buildserver. 
+* '''buildserver''': an http server/servlet that takes a source zip file as input and produces an apk and/or error messages.
+* '''common''': constants and utility classes used by other sub-projects.
+* '''components''': code supporting App Inventor components, including annotations, implementations, and scripts for extracting component information needed by other sub-projects. More information can be found in the documents:
+** [https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit How][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit  ][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit to][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit  ][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit Add][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit  ][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit a][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit  ][https://docs.google.com/a/google.com/document/d/1l9qLSIlxFgootg-IYSwEEqp3yjpoN_u0yxPAhq0aB94/edit Component]
+** [https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit How][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit  ][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit to][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit  ][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit Add][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit  ][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit a][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit  ][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit Property][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit  ][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit to][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit  ][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit a][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit  ][https://docs.google.com/a/google.com/document/d/14c1X19s6pXYHdDBOJJELcmOghWbm2FPekRvGzX0ENps/edit Component]
+** [https://docs.google.com/a/google.com/document/d/1ul1VWSjkjcnKH2Bm8J_3E_aKWF8qYKORuzn70OlDkyg/edit App][https://docs.google.com/a/google.com/document/d/1ul1VWSjkjcnKH2Bm8J_3E_aKWF8qYKORuzn70OlDkyg/edit  ][https://docs.google.com/a/google.com/document/d/1ul1VWSjkjcnKH2Bm8J_3E_aKWF8qYKORuzn70OlDkyg/edit Inventor][https://docs.google.com/a/google.com/document/d/1ul1VWSjkjcnKH2Bm8J_3E_aKWF8qYKORuzn70OlDkyg/edit  ][https://docs.google.com/a/google.com/document/d/1ul1VWSjkjcnKH2Bm8J_3E_aKWF8qYKORuzn70OlDkyg/edit Annotation][https://docs.google.com/a/google.com/document/d/1ul1VWSjkjcnKH2Bm8J_3E_aKWF8qYKORuzn70OlDkyg/edit  ][https://docs.google.com/a/google.com/document/d/1ul1VWSjkjcnKH2Bm8J_3E_aKWF8qYKORuzn70OlDkyg/edit Processors]
+
+The remaining two subdirectories contain static files:
+
+* '''docs''': user-level documentation, such as tutorials.
+* '''lib''': external libraries, such as JUnit, used by the various sub-projects. They are listed below in [#id.hyg5qke0z5vq External][#id.hyg5qke0z5vq  ][#id.hyg5qke0z5vq Libraries].
+
+Figure 2 shows where each of the projects’ code runs. It is simplified in that it only shows the name of the project (e.g., blockslib) and not specific build targets (e.g., OpenBlocks). Greater detail can be found in documents on each project (yet to be written) and in the Ant build.xml files in each project’s directory.
+
+
+<center>[[Image:]]</center>
+
+<center>Figure 2: Components of the system and where they run. External infrastructure components are black, parts of App Inventor red.</center>
+
+
+Figure 3 shows run-time communication among the different sub-projects. Further [https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6 detail][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6 on][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6 run][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6 -][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6 time][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#heading=h.dbylx0vvhdk6 interactions] is given in the [https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit# Browser][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit# Client][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit#  ][https://docs.google.com/a/google.com/document/d/1AGfL-McoonTRu-7YFIM_PyalFa4yBiG2E3tla5rPNSQ/edit# document], as most of the communications involve the client.
+
+[[Image:]]
+
+
+===== 3. Component Information Files =====
+Several parts of the system need to know what components exist and their characteristics. This information is generated at build time through a set of annotation processors that run over the '''components''' source code and generate files required in order to build the other App Inventor projects. (Here, “project” refers to the parts of the App Inventor codebase, not user-created projects.) These files can be found in the subdirectory appinventor/build/components.
+
+===== simple_components.json =====
+This file is used by the editor within the Designer in the GWT client (part of the '''appengine''' project). Here are the keys, their meanings, and sample values for the AccelerometerSensor.
+
+
+
+{| style="border-spacing:0;"
+| style="background-color:#6d9eeb;border:1pt solid #000000;padding:0.176cm;"| <center>'''Key'''</center>
+| style="background-color:#6d9eeb;border:1pt solid #000000;padding:0.176cm;"| <center>'''Meaning'''</center>
+| style="background-color:#6d9eeb;border:1pt solid #000000;padding:0.176cm;"| <center>'''Sample value'''</center>
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| name
+| style="border:1pt solid #000000;padding:0.176cm;"| the component’s name
+| style="border:1pt solid #000000;padding:0.176cm;"| AccelerometerSensor
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| version
+| style="border:1pt solid #000000;padding:0.176cm;"| a number incremented whenever the component’s API is changed (such as by adding a new Property)
+| style="border:1pt solid #000000;padding:0.176cm;"| 1
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| categoryString
+| style="border:1pt solid #000000;padding:0.176cm;"| the section on the palette in which it should appear
+| style="border:1pt solid #000000;padding:0.176cm;"| SENSORS
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| helpString
+| style="border:1pt solid #000000;padding:0.176cm;"| descriptive HTML text shown when the user clicks the help icon to the right of the component’s name
+| style="border:1pt solid #000000;padding:0.176cm;"| <nowiki>“<</nowiki>p>Non-visible component that can detect shaking and measure acceleration...”
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| showOnPalette
+| style="border:1pt solid #000000;padding:0.176cm;"| whether to show the component on the palette (currently true for all components except for Form, which is automatically created)
+| style="border:1pt solid #000000;padding:0.176cm;"| true
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| nonVisible
+| style="border:1pt solid #000000;padding:0.176cm;"| false for GUI elements, true for non-GUI elements, such as sensors
+| style="border:1pt solid #000000;padding:0.176cm;"| true
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| iconName
+| style="border:1pt solid #000000;padding:0.176cm;"| a path to the component’s icon, relative to “appinventor/appengine/src/com/google/appinventor”
+| style="border:1pt solid #000000;padding:0.176cm;"| images/accelerometersensor.png
+
+|-
+| style="border:1pt solid #000000;padding:0.176cm;"| properties
+| style="border:1pt solid #000000;padding:0.176cm;"| a list containing the name, type, and default value of each property
+| style="border:1pt solid #000000;padding:0.176cm;"| <nowiki>[{ “</nowiki>name”: “Enabled”, “editorType”: “boolean”, “defaultValue”: “True”}]
+
+|}
+===== simple_components.txt =====
+This file, which simply lists component names alphabetically, one per line, is used by the '''buildserver''' when building user projects.
+
+===== simple_components_permissions.json =====
+This file, which is used by the '''buildserver''' to generate the permissions required by an app, has entries with the names and required permissions of each component, such as:
+
+
+{"name": "Clock", "permissions<nowiki>": []},</nowiki>{"name": "ContactPicker", 
+
+"permissions<nowiki>": ["</nowiki>android.permission.INTERNET", "android.permission.READ_CONTACTS"]}
+
+===== ya_lang_def.xml =====
+This file contains the specification of the blocks used by blockseditor (via blockslib), including both static library functions and components with their methods, properties, and events. Its header and footer come from the static files OUTPUT_HEADER.txt and OUTPUT_FOOTER.txt in the src/com/google/appinventor/components/scripts/templates directory within the '''components''' project. At the time of this writing, ya_lang_def was over 14,000 lines. Here is a small excerpt:
+
+
+<nowiki><!-- </nowiki>TinyWebDB Component -->
+
+
+<nowiki><</nowiki>BlockGenus name<nowiki>="</nowiki>TinyWebDB" initlabel<nowiki>="</nowiki>TinyWebDB"
+
+label-unique<nowiki>="</nowiki>yes" editable-label<nowiki>="</nowiki>no" kind<nowiki>="</nowiki>command"
+
+is-starter<nowiki>="</nowiki>yes" is-terminator<nowiki>="</nowiki>yes" color<nowiki>="</nowiki>grey">
+
+<nowiki><</nowiki>description>
+
+<nowiki><</nowiki>text>Non-visible component that communicates with a Web service to store and retrieve information<nowiki>.</</nowiki>text>
+
+<nowiki></</nowiki>description>
+
+<nowiki><</nowiki>LangSpecProperties>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-kind" value<nowiki>="</nowiki>component"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>component-version" value<nowiki>="2"/></nowiki>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-event-1" value<nowiki>="</nowiki>TinyWebDB-GotValue"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-event-2" value<nowiki>="</nowiki>TinyWebDB-ValueStored"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-event-3" value<nowiki>="</nowiki>TinyWebDB-WebServiceError"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-prop-1" value<nowiki>="</nowiki>ServiceURL/read-write-property/text/"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-method-1" value<nowiki>="</nowiki>TinyWebDB-GetValue"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-type-method-1" value<nowiki>="</nowiki>Type-TinyWebDB-GetValue"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-method-2" value<nowiki>="</nowiki>TinyWebDB-StoreValue"/>
+
+<nowiki><</nowiki>LangSpecProperty key<nowiki>="</nowiki>ya-type-method-2" value<nowiki>="</nowiki>Type-TinyWebDB-StoreValue"/>
+
+<nowiki></</nowiki>LangSpecProperties>
+
+<nowiki></</nowiki>BlockGenus>
+
+
+===== component-doc.html =====
+This file, generated by the Ant target ComponentDocumentation (which does not appear as a dependency of any other target or task) contains reference documentation in HTML. Descriptions are pulled from annotations or comments in the source code for components. Here is an excerpt:
+
+
+<nowiki><</nowiki>h2 id<nowiki>="</nowiki>TinyDB">TinyDB<nowiki></</nowiki>h2>
+
+
+<nowiki><</nowiki>p>Non-visible component that persistently stores values on the phone<nowiki>.</</nowiki>p>
+
+
+<nowiki><</nowiki>h3>Properties<nowiki></</nowiki>h3>
+
+none
+
+
+<nowiki><</nowiki>h3>Events<nowiki></</nowiki>h3>
+
+none
+
+
+<nowiki><</nowiki>h3>Methods<nowiki></</nowiki>h3>
+
+<nowiki><</nowiki>dl>
+
+<nowiki><</nowiki>dt<nowiki>><</nowiki>code>any GetValue(text tag<nowiki>)</</nowiki>code<nowiki>></</nowiki>dt>
+
+<nowiki><</nowiki>dd>Retrieve the value stored under the given tag<nowiki>.</</nowiki>dd>
+
+<nowiki><</nowiki>dt<nowiki>><</nowiki>code>StoreValue(text tag, any valueToStore<nowiki>)</</nowiki>code<nowiki>></</nowiki>dt>
+
+<nowiki><</nowiki>dd>Store the given value under the given tag. The storage 
+
+persists on the phone when the app is restarted<nowiki>.</</nowiki>dd>
+
+<nowiki></</nowiki>dl>
+
+
+===== 4. External Libraries =====
+A number of external libraries are included in the distribution under the subdirectory “appinventor/lib”. Listed by directory, the are:
+
+* '''android''': the [http://developer.android.com/sdk/index.html Android][http://developer.android.com/sdk/index.html  ][http://developer.android.com/sdk/index.html SDK], used within the '''components''' project to generate:
+** AndroidRuntime: the library providing run-time support for the components.
+** libsForAndroidRuntimeTests
+** the annotation processors, which produce the [#id.xysfetolgm2s component][#id.xysfetolgm2s  ][#id.xysfetolgm2s information][#id.xysfetolgm2s  ][#id.xysfetolgm2s files][#id.xysfetolgm2s  ][#id.xysfetolgm2s described][#id.xysfetolgm2s  ][#id.xysfetolgm2s above].
+* '''animal_sniffer''': [http://mojo.codehaus.org/animal-sniffer/ A][http://mojo.codehaus.org/animal-sniffer/ nimal][http://mojo.codehaus.org/animal-sniffer/  ][http://mojo.codehaus.org/animal-sniffer/ Sniffer], used within the '''blockseditor''' project’s BlocksEditorTest to ensure that the Blocks Editor does not contain references to any methods added to the Java standard libraries after Java 5 (1.5). (In the past, we had problems with String.isEmpty() sneaking in.)
+* '''ant-contrib:''' [http://ant-contrib.sourceforge.net/ Ant][http://ant-contrib.sourceforge.net/ -][http://ant-contrib.sourceforge.net/ Contrib], which defines the [http://ant-contrib.sourceforge.net/tasks/tasks/propertyregex.html propertyregex] task used within the macro ai.dojunit in build-common.xml. 
+* '''appengine''': the [http://code.google.com/appengine/downloads.html App][http://code.google.com/appengine/downloads.html  ][http://code.google.com/appengine/downloads.html Engine][http://code.google.com/appengine/downloads.html  ][http://code.google.com/appengine/downloads.html Java][http://code.google.com/appengine/downloads.html  ][http://code.google.com/appengine/downloads.html SDK] required by the '''appengine''' project.
+* '''args4j''': [http://java.net/projects/args4j/ Args][http://java.net/projects/args4j/ 4][http://java.net/projects/args4j/ j], a parser for command-line options used for the standalone version of the compiler (which is used to generate StarterApp) within the '''buildserver''' project.
+* '''commons-fileupload''': part of the [http://commons.apache.org/ Apache][http://commons.apache.org/  ][http://commons.apache.org/ Commons], providing the ability to upload projects and individual asset files to the UploadServlet within the '''appengine''' project.
+* '''commons-io''': part of the [http://commons.apache.org/ Apache][http://commons.apache.org/  ][http://commons.apache.org/ Commons], providing the FileUtils class, which is used in BlockSaveFileTest.java in the blockslib project.
+* '''findbugs''': [http://findbugs.sourceforge.net/ FindBugs], which is only included for its definition of javax.annotation.Nullable, which is [http://code.google.com/p/guava-libraries/issues/detail?id=776 required][http://code.google.com/p/guava-libraries/issues/detail?id=776  ][http://code.google.com/p/guava-libraries/issues/detail?id=776 by][http://code.google.com/p/guava-libraries/issues/detail?id=776  ][http://code.google.com/p/guava-libraries/issues/detail?id=776 the][http://code.google.com/p/guava-libraries/issues/detail?id=776  ][http://code.google.com/p/guava-libraries/issues/detail?id=776 Guava][http://code.google.com/p/guava-libraries/issues/detail?id=776  ][http://code.google.com/p/guava-libraries/issues/detail?id=776 GWT][http://code.google.com/p/guava-libraries/issues/detail?id=776  ][http://code.google.com/p/guava-libraries/issues/detail?id=776 library].
+* '''gson''': [http://code.google.com/p/google-gson/ Gson], a Java library to convert between JSON and Java objects, required by keyczar (below).
+* '''guava''': [http://code.google.com/p/guava-libraries/ Guava], a public version of some of the internal Google libraries on which the original version of App Inventor was written.
+* '''gwt''': [http://code.google.com/webtoolkit/ Google][http://code.google.com/webtoolkit/  ][http://code.google.com/webtoolkit/ Web][http://code.google.com/webtoolkit/  ][http://code.google.com/webtoolkit/ Toolkit], used by '''appengine''' to create the browser client.
+* '''gwt_dragdrop''': [http://code.google.com/p/gwt-dnd/ gwt][http://code.google.com/p/gwt-dnd/ -][http://code.google.com/p/gwt-dnd/ dnd], a drag-and-drop library for GWT. This is used by '''appengine''' as part of the browser client.
+* '''gwt_incubator''': the deprecated [http://code.google.com/p/google-web-toolkit-incubator/ Google][http://code.google.com/p/google-web-toolkit-incubator/  ][http://code.google.com/p/google-web-toolkit-incubator/ Web][http://code.google.com/p/google-web-toolkit-incubator/  ][http://code.google.com/p/google-web-toolkit-incubator/ Toolkit][http://code.google.com/p/google-web-toolkit-incubator/  ][http://code.google.com/p/google-web-toolkit-incubator/ Incubator]. The '''appengine''' project uses [http://collectionofdemos.appspot.com/javadoc/com/google/gwt/widgetideas/graphics/client/GWTCanvas.html GWTCanvas] and [http://collectionofdemos.appspot.com/javadoc/com/google/gwt/widgetideas/graphics/client/Color.html Color] in the mock component implementation.
+* '''jdk5''': this includes the API signature file (not library) jdk5.sig to be used by animal_sniffer (above) to ensure that the Blocks Editor does not contain references to any methods added to the Java standard libraries after Java 5 (1.5). This was generated by a commented-out target, BuildJdk5Signature, in the build.xml file for '''blockseditor'''.
+* '''json''': the reference Java library to parse [http://www.json.org/ JSON]. JSON is used throughout the system:
+** to encode the components used and their properties in a user project (Screen1.scm).
+** by the Form, GameClient, TinyDB, TinyWebDB, Voting, and Web components.
+** to encode the permissions associated with each component (simple_components_permissions.json, described above).
+* '''junit''': the standard [http://www.junit.org/ Java][http://www.junit.org/  ][http://www.junit.org/ unit][http://www.junit.org/  ][http://www.junit.org/ testing] library (JUnit), used for tests throughout the system.
+* '''junit4''': [http://code.google.com/p/test-libraries-for-java/ test][http://code.google.com/p/test-libraries-for-java/  ][http://code.google.com/p/test-libraries-for-java/ libraries][http://code.google.com/p/test-libraries-for-java/  ][http://code.google.com/p/test-libraries-for-java/ for][http://code.google.com/p/test-libraries-for-java/  ][http://code.google.com/p/test-libraries-for-java/ Java], used on top of JUnit.
+* '''junit-addons''': [http://junit-addons.sourceforge.net/ JUnit][http://junit-addons.sourceforge.net/  ][http://junit-addons.sourceforge.net/ addons], specifically the classes [http://junit-addons.sourceforge.net/junitx/framework/Assert.html junitx][http://junit-addons.sourceforge.net/junitx/framework/Assert.html .][http://junit-addons.sourceforge.net/junitx/framework/Assert.html framework][http://junit-addons.sourceforge.net/junitx/framework/Assert.html .][http://junit-addons.sourceforge.net/junitx/framework/Assert.html Assert] and [http://junit-addons.sourceforge.net/junitx/framework/ListAssert.html junitx][http://junit-addons.sourceforge.net/junitx/framework/ListAssert.html .][http://junit-addons.sourceforge.net/junitx/framework/ListAssert.html framework][http://junit-addons.sourceforge.net/junitx/framework/ListAssert.html .][http://junit-addons.sourceforge.net/junitx/framework/ListAssert.html ListAssert].
+* '''kawa''': the [http://www.gnu.org/software/kawa/ Kawa][http://www.gnu.org/software/kawa/  ][http://www.gnu.org/software/kawa/ language][http://www.gnu.org/software/kawa/  ][http://www.gnu.org/software/kawa/ framework], whose included compiler is used to convert YAIL/Scheme code to Java byte code.
+* '''keyczar''': the [http://www.keyczar.org/ Keyczar][http://www.keyczar.org/  ][http://www.keyczar.org/ cryptographic][http://www.keyczar.org/  ][http://www.keyczar.org/ library] used for generating keys for signing Android apps.
+* '''log4j''': the [http://logging.apache.org/log4j/ log][http://logging.apache.org/log4j/ 4][http://logging.apache.org/log4j/ j][http://logging.apache.org/log4j/  ][http://logging.apache.org/log4j/ logging][http://logging.apache.org/log4j/  ][http://logging.apache.org/log4j/ library] required by keyczar.
+* '''objectify-3.0''': the [http://code.google.com/p/objectify-appengine/ objectify][http://code.google.com/p/objectify-appengine/ -][http://code.google.com/p/objectify-appengine/ appengine][http://code.google.com/p/objectify-appengine/  ][http://code.google.com/p/objectify-appengine/ library], which provides a simpler interface to the Google App Engine datastore.
+* '''powermock''': the [http://code.google.com/p/powermock/ PowerMock][http://code.google.com/p/powermock/  ][http://code.google.com/p/powermock/ testing][http://code.google.com/p/powermock/  ][http://code.google.com/p/powermock/ framework], which enables mocking Android classes with final methods.
+* '''responder-iq''': classes supporting testing from the [http://code.google.com/p/responder-iq/ responder][http://code.google.com/p/responder-iq/ -][http://code.google.com/p/responder-iq/ iq] library. Specifically, we use the classes com.riq.MockHttpServletRequest and com.riq.MockHttpServletResponse in DownloadServletTest.java.
+* '''tablelayout''': [http://java.sun.com/products/jfc/tsc/articles/tablelayout/ TableLayout], used in '''blockslib''' for layout within the Blocks Editor, not to be confused with the Android TableLayout class.
+* '''twitter''': [http://twitter4j.org/en/index.html Twitter][http://twitter4j.org/en/index.html 4][http://twitter4j.org/en/index.html j], an unofficial Java library for the Twitter API, used by the Twitter component.
+
+===== 5. Programming Style =====
+We generally follow these style guides:
+
+* [https://sites.google.com/a/android.com/opensource/submit-patches/code-style-guide Android][https://sites.google.com/a/android.com/opensource/submit-patches/code-style-guide  ][https://sites.google.com/a/android.com/opensource/submit-patches/code-style-guide Code][https://sites.google.com/a/android.com/opensource/submit-patches/code-style-guide  ][https://sites.google.com/a/android.com/opensource/submit-patches/code-style-guide Style][https://sites.google.com/a/android.com/opensource/submit-patches/code-style-guide  ][https://sites.google.com/a/android.com/opensource/submit-patches/code-style-guide Rules]
+* [http://www.oracle.com/technetwork/java/codeconv-138413.html Sun][http://www.oracle.com/technetwork/java/codeconv-138413.html /][http://www.oracle.com/technetwork/java/codeconv-138413.html Oracle][http://www.oracle.com/technetwork/java/codeconv-138413.html  ][http://www.oracle.com/technetwork/java/codeconv-138413.html Code][http://www.oracle.com/technetwork/java/codeconv-138413.html  ][http://www.oracle.com/technetwork/java/codeconv-138413.html Conventions]
+* [http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html Javadoc]
+
+An exception is that we use upper-camel-case (e.g., “MoveTo”) for component property, method, and event names. For more information, and to avoid embarrassment, see [https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u So][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u  ][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u you][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u  ][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u want][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u  ][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u a][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u  ][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u code][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u  ][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u review][https://docs.google.com/a/google.com/document/d/1vel-faT72p8J7KGPPpJsCdA1m27VhrQUdlKx5TatJXM/edit#heading=h.1p4g3wq6jv4u ...].
