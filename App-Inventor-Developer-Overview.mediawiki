@@ -1,3 +1,5 @@
+DOCUMENT IN PROGRESS --- NEED TO HOST IMAGES SOMEWHERE!
+
 ===== App Inventor Developer Overview =====
 Ellen Spertus (spertus@google.com)
 
@@ -7,10 +9,10 @@ This document provides a high-level overview of the App Inventor source code, in
 
 ===== 1. Background =====
 ===== Google Web Toolkit  =====
-[https://developers.google.com/web-toolkit/overview Google][https://developers.google.com/web-toolkit/overview  ][https://developers.google.com/web-toolkit/overview Web][https://developers.google.com/web-toolkit/overview  ][https://developers.google.com/web-toolkit/overview Toolkit][https://developers.google.com/web-toolkit/overview  (][https://developers.google.com/web-toolkit/overview GWT][https://developers.google.com/web-toolkit/overview )] allows programmers to write client-server applications in Java without worrying about the details of remote procedure calls (RPCs) except for providing explicit callbacks for RPCs (one for a successful call, one for failure). GWT compiles the client code into JavaScript, which runs within a web browser, and the RPCs run as Java code on the server, with communication done via HTTP. The reader is advised to [https://developers.google.com/web-toolkit/doc/latest/DevGuide learn][https://developers.google.com/web-toolkit/doc/latest/DevGuide  ][https://developers.google.com/web-toolkit/doc/latest/DevGuide about][https://developers.google.com/web-toolkit/doc/latest/DevGuide  ][https://developers.google.com/web-toolkit/doc/latest/DevGuide GWT] before delving into the portion of App Inventor that runs in, or responds to requests from, the user’s browser.
+[https://developers.google.com/web-toolkit/overview Google Toolkit (GWT)] allows programmers to write client-server applications in Java without worrying about the details of remote procedure calls (RPCs) except for providing explicit callbacks for RPCs (one for a successful call, one for failure). GWT compiles the client code into JavaScript, which runs within a web browser, and the RPCs run as Java code on the server, with communication done via HTTP. The reader is advised to [https://developers.google.com/web-toolkit/doc/latest/DevGuide learn about GWT] before delving into the portion of App Inventor that runs in, or responds to requests from, the user’s browser.
 
 ===== Google App Engine =====
-[http://code.google.com/appengine/ Google][http://code.google.com/appengine/  ][http://code.google.com/appengine/ App][http://code.google.com/appengine/  ][http://code.google.com/appengine/ Engine] (GAE) is a cloud-computing platform that enables programs written in Java (or Python) to run and maintain data on Google servers. The original internal version of App Inventor was built directly on proprietary Google infrastructure but, for the open source release, was rewritten to use GAE, using the third-party [http://code.google.com/p/objectify-appengine/ Objectify] datastore API.
+[http://code.google.com/appengine/ Google App Engine] (GAE) is a cloud-computing platform that enables programs written in Java (or Python) to run and maintain data on Google servers. The original internal version of App Inventor was built directly on proprietary Google infrastructure but, for the open source release, was rewritten to use GAE, using the third-party [http://code.google.com/p/objectify-appengine/ Objectify] datastore API.
 
 
 GWT and GAE play well together, where a GWT server can run on a GAE server. This is how App Inventor works, as shown in Figure 1.
