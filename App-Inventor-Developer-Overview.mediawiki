@@ -5,37 +5,6 @@ Ellen Spertus (spertus@google.com)
 This document provides a high-level overview of the App Inventor source code, including the toolkits and libraries on which App Inventor depends, the different sub-projects within App Inventor, and information flow during the build process and execution. 
 
 
-[#h.nle038mj9f6 App][#h.nle038mj9f6  ][#h.nle038mj9f6 Inventor][#h.nle038mj9f6  ][#h.nle038mj9f6 Developer][#h.nle038mj9f6  ][#h.nle038mj9f6 Overview]
-
-[#h.qnl6dtkun7wk 1. ][#h.qnl6dtkun7wk Background]
-
-[#h.dsdgeetho61v Google][#h.dsdgeetho61v  ][#h.dsdgeetho61v Web][#h.dsdgeetho61v  ][#h.dsdgeetho61v Toolkit]
-
-[#h.ls2wvjocsg5s Google][#h.ls2wvjocsg5s  ][#h.ls2wvjocsg5s App][#h.ls2wvjocsg5s  ][#h.ls2wvjocsg5s Engine]
-
-[#h.lmgztfj20tpr Android]
-
-[#h.y61pvven2nzw Scheme][#h.y61pvven2nzw /][#h.y61pvven2nzw Kawa]
-
-[#h.ve9yf9mj5b4g 2. ][#h.ve9yf9mj5b4g App][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g Inventor][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g projects][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g and][#h.ve9yf9mj5b4g  ][#h.ve9yf9mj5b4g directories]
-
-[#h.9j38kgob3bke 3. ][#h.9j38kgob3bke Component][#h.9j38kgob3bke  ][#h.9j38kgob3bke Information][#h.9j38kgob3bke  ][#h.9j38kgob3bke Files]
-
-[#h.qrag50sy5put simple][#h.qrag50sy5put _][#h.qrag50sy5put components][#h.qrag50sy5put .][#h.qrag50sy5put json]
-
-[#h.s87ri4bg520z simple][#h.s87ri4bg520z _][#h.s87ri4bg520z components][#h.s87ri4bg520z .][#h.s87ri4bg520z txt]
-
-[#h.sr5bz0f000fx simple][#h.sr5bz0f000fx _][#h.sr5bz0f000fx components][#h.sr5bz0f000fx _][#h.sr5bz0f000fx permissions][#h.sr5bz0f000fx .][#h.sr5bz0f000fx json]
-
-[#h.jyzlig3p84ps ya][#h.jyzlig3p84ps _][#h.jyzlig3p84ps lang][#h.jyzlig3p84ps _][#h.jyzlig3p84ps def][#h.jyzlig3p84ps .][#h.jyzlig3p84ps xml]
-
-[#h.e84136xy47m1 component][#h.e84136xy47m1 -][#h.e84136xy47m1 doc][#h.e84136xy47m1 .][#h.e84136xy47m1 html]
-
-[#h.9t9f25eiao57 4. ][#h.9t9f25eiao57 External][#h.9t9f25eiao57  ][#h.9t9f25eiao57 Libraries]
-
-[#h.2pxgl5cxjwth 5. ][#h.2pxgl5cxjwth Programming][#h.2pxgl5cxjwth  ][#h.2pxgl5cxjwth Style]
-
-
 ===== 1. Background =====
 ===== Google Web Toolkit  =====
 [https://developers.google.com/web-toolkit/overview Google][https://developers.google.com/web-toolkit/overview  ][https://developers.google.com/web-toolkit/overview Web][https://developers.google.com/web-toolkit/overview  ][https://developers.google.com/web-toolkit/overview Toolkit][https://developers.google.com/web-toolkit/overview  (][https://developers.google.com/web-toolkit/overview GWT][https://developers.google.com/web-toolkit/overview )] allows programmers to write client-server applications in Java without worrying about the details of remote procedure calls (RPCs) except for providing explicit callbacks for RPCs (one for a successful call, one for failure). GWT compiles the client code into JavaScript, which runs within a web browser, and the RPCs run as Java code on the server, with communication done via HTTP. The reader is advised to [https://developers.google.com/web-toolkit/doc/latest/DevGuide learn][https://developers.google.com/web-toolkit/doc/latest/DevGuide  ][https://developers.google.com/web-toolkit/doc/latest/DevGuide about][https://developers.google.com/web-toolkit/doc/latest/DevGuide  ][https://developers.google.com/web-toolkit/doc/latest/DevGuide GWT] before delving into the portion of App Inventor that runs in, or responds to requests from, the user’s browser.
