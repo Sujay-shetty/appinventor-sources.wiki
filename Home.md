@@ -20,7 +20,8 @@ The following [design](https://github.com/josmas/OurBricks_AppInventor/wiki/Live
 ***
  
 ### PUT and DELETE methods in the web component
-**DONE, now available with version 134. Thank you Jos.****
+**DONE, now available with version 134. Thank you Jos.**
+
 The web component currently only provides GET and POST methods. Some applications could benefit from using the PUT and DELETE verbs in HTTP. An example of such an app could be an extension of the [Integration with couchDB](http://puravidaapps.com/couchDB.php) app that [Taifun](http://puravidaapps.com/) wrote a while ago.
 
 ***
