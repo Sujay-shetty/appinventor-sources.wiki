@@ -41,7 +41,7 @@ Several projects involve the App Inventor Blocks editor. The main language used 
 
 * Difficulty and estimated time: Medium; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas), [Hal Abelson](https://github.com/halatmit) [Andrew McKinney](https://github.com/afmckinney), [Lyn Turbak](https://github.com/fturbak).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas), [Hal Abelson](https://github.com/halatmit, [Andrew McKinney](https://github.com/afmckinney), [Lyn Turbak](https://github.com/fturbak).
 
 ### Searching blocks in the Blocks editor
 
@@ -65,7 +65,7 @@ Several projects involve the App Inventor Blocks editor. The main language used 
 
 * Difficulty and estimated time: Hard; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit) or Andrew McKinney.
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit) or Andrew McKinney (https://github.com/afmckinney).
 
 ## Designer Projects
 A number of improvements for the Designer view. This part of the system is built mainly with Java using [GWT](http://www.gwtproject.org/).
@@ -80,7 +80,7 @@ A number of improvements for the Designer view. This part of the system is built
 
 * Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jeff Schiller](https://github.com/jisqv) 
 
 ### Alarms/Warnings for assets (size)
 
