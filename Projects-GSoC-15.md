@@ -2,9 +2,9 @@
 We have applied for GSoC 15 and this is the list of projects we are proposing for the summer. ***Please note that we have not yet been accepted and we won't know if the project will be part of GSoC until March the 2nd***.  These projects could also be worked on outside GSoC.
 
 ## Information for students
-If we get accepted in the programme, we will provide more instructions on how to apply for this particular project (in addition to GSoC student application guidelines). You can contact us through the [Open Source group](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev) if you should have any questions about projects and the application process, but please wait until we know if the project is accepted (March 2nd, 2015). If you'd like to volunteer with us outside of GSoC, please follow our [getting started] (http://appinventor.mit.edu/appinventor-sources/#gettingStarted) instructions in our main site.
+If we get accepted in the programme, we will provide more instructions on how to apply for this particular project (in addition to GSoC student application guidelines). You can contact us through the [Open Source group](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev) if you should have any questions about projects and the application process, but please wait until we know whether the project is accepted (March 2nd, 2015). If you'd like to volunteer with us outside of GSoC, please follow our [getting started] (http://appinventor.mit.edu/appinventor-sources/#gettingStarted) instructions in our main site.
 
-**IMPORTANT NOTE:** The definition of the projects in the list below assumes some familiarity with App Inventor. If you have never used the system, please go through some of the [tutorials](http://appinventor.mit.edu/explore/ai2/tutorials.html) to get used with the terminology used in the descriptions. As a pre-requisite to join the development team you will be asked to develop a non-trivial app with an App Inventor server running on your local machine. To get the server running you can follow the instructions in our [main github repo](https://github.com/mit-cml/appinventor-sources). If you have any questions regarding getting the server up and running you should first read our very detailed [guide](https://docs.google.com/document/pub?id=1Xc9yt02x3BRoq5m1PJHBr81OOv69rEBy8LVG_84j9jc), and if you come across any issues contact the [open source mailing list](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev).
+**IMPORTANT NOTE:** The definition of the projects in the list below assumes some familiarity with App Inventor. If you have never used the system, please go through some of the [tutorials](http://appinventor.mit.edu/explore/ai2/tutorials.html) to get used with the terminology used in the descriptions. As a prerequisite to joining the development team you will be asked to develop a non-trivial app with an App Inventor server running on your local machine. To get the server running you can follow the instructions in our [main github repo](https://github.com/mit-cml/appinventor-sources). If you have any questions regarding getting the server up and running you should first read our very detailed [guide](https://docs.google.com/document/pub?id=1Xc9yt02x3BRoq5m1PJHBr81OOv69rEBy8LVG_84j9jc), and if you come across any issues contact the [open source mailing list](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev).
 
 ## Project definition
 This is what you might expect from projects in the list below:
@@ -29,19 +29,19 @@ This list will not include ***smaller fixes or short improvements***. As part of
 Also note that there are a number of technologies that are not project-dependent, such as using git and gihub, apache ant, Google AppEngine, Android SDK tools such as adb, or IDEs such as Eclipse or IntelliJ. These technologies are used throughout the project and familiarity is expected, but will not be included in the *Knowledge Prerequisites* section for each project.
 
 ## Blocks Editor Projects
-A number of projects having to do with the App Inventor Blocks editor. The main language used in these projects is `JavaScript` and the `Google Closure` and `Blockly` libraries.
+Several projects involve the App Inventor Blocks editor. The main language used in these projects is `JavaScript` with the `Google Closure` and `Blockly` libraries.
 
-### Organising code in the Blocks editor
+### Organizing code in the Blocks editor
 
-* Brief explanation: Currently there is only one main workspace and all blocks will share that. This can be a limitation when the number of blocks grows. It would be a lot easier to work with bigger projects if there was a way to organise blocks, either by feature, or in folders, or in some other ways.
+* Brief explanation: Currently there is only one main workspace and all blocks will share that. This can be a limitation when the number of blocks grows. It would be a lot easier to work with bigger projects if there was a way to organize blocks, either by feature, or in folders, or in some other ways.
 
-* Expected results: Coding an easy way to organise code in the blocks editor. The contributor will also have to design the way that this organisation will happen. There might be sub-projects and it could be possible to have more than one person working on this project.
+* Expected results: Implement an easy way to organize code in the blocks editor. The contributor will also have to design the way that this organization will happen. There might be sub-projects and it could be possible to have more than one person working on this project.
 
 * Knowledge Prerequisite: JavaScript and familiarity with the [Blockly](https://developers.google.com/blockly/) library.
 
 * Difficulty and estimated time: Medium; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas), [Hal Abelson](https://github.com/halatmit) Andrew McKinney, Lyn Turbak.
 
 ### Searching blocks in the Blocks editor
 
@@ -51,13 +51,13 @@ A number of projects having to do with the App Inventor Blocks editor. The main 
 
 * Knowledge Prerequisite: JavaScript and familiarity with the [Blockly](https://developers.google.com/blockly/) library.
 
-* Difficulty and estimated time: Medium; this would be a whole summer project.
+* Difficulty and estimated time: Medium; this would be a several week project.
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Undo for Blocks editor
 
-* Brief explanation: Have an `undo` option for the blocks editor. This would be connected to undo in the designer.
+* Brief explanation: Implement an `undo` option for the blocks editor. This would be connected to undo in the designer.
 
 * Expected results: A new option potentially in the `Project` menu and also working as a shortcut *(ctrl + z || cmd + z)* that allows to undo the latest actions in the blocks editor. Note this will be connected with undo in the Designer too.
 
@@ -65,7 +65,7 @@ A number of projects having to do with the App Inventor Blocks editor. The main 
 
 * Difficulty and estimated time: Hard; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit) or Andrew McKinney.
 
 ## Designer Projects
 A number of improvements for the Designer view. This part of the system is built mainly with Java using [GWT](http://www.gwtproject.org/).
