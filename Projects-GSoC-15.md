@@ -207,7 +207,7 @@ This is a list of more research oriented projects. They might not be merged into
 
 * Difficulty and estimated time: Medium; this would be a half a summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Aubrey Colter](https://github.com/ajcolter).
 
 ### Internet of things
 
@@ -219,7 +219,7 @@ This is a list of more research oriented projects. They might not be merged into
 
 * Difficulty and estimated time: Medium; this would be a half a summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit) and/or [Andrew McKinney](https://github.com/admckinney)
 
 ### Apache Cordova Integration
 > This is a really ambitious project, not for the faint of heart! 
@@ -233,19 +233,19 @@ A big challenge for an intrepid developer (or a team, even!). If you want to dis
 
 * Difficulty and estimated time: Hard; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Andrew McKinney](https://github.com/afmckinney) and/or [Jeff Schiller](https://github.com/).
 
 ### Full support for Background processes
 
 * Brief explanation: This is another BIG and ambitious project; currently App Inventor works on Android [Activities](http://developer.android.com/reference/android/app/Activity.html). There's been some current work to add support for background services (events that can get triggered even when the phone is not active), and that work can be continued during the summer.
 
-* Expected results: A new option in the Designer that allows to create some kind of background task or service. This should integrate seamlessly with the way current activities are created and should be straight forward to users (with little to none programming experience).
+* Expected results: A new option in the Designer that allows to create some kind of background task or service. This should integrate seamlessly with the way current activities are created and should be straight forward to users (with little to no programming experience), together with documentation and example projects.
 
 * Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html).
 
 * Difficulty and estimated time: Hard; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Jeff Schiller](https://github.com/kisqyv).
 
 ### CDK (Component Developer Kit)
 
@@ -257,7 +257,7 @@ A big challenge for an intrepid developer (or a team, even!). If you want to dis
 
 * Difficulty and estimated time: Hard; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit) and/or [Andrew McKinney](https://github.com/afmckinney)
 
 ### Data sharing
 
@@ -269,4 +269,4 @@ A big challenge for an intrepid developer (or a team, even!). If you want to dis
 
 * Difficulty and estimated time: Medium; this would be a half a summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Jeff Schiller](https://github.com/jisqyv).
