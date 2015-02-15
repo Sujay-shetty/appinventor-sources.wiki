@@ -1,5 +1,5 @@
 #Introduction
-We have applied for GSoC 15 and this is the list of projects we are proposing for the summer. ***Please note that we have not yet been accepted and we won't know if the project will be part of GSoC until March the 2nd***, but this is a list of projects that could be worked on outside GSoC too.
+We have applied for GSoC 15 and this is the list of projects we are proposing for the summer. ***Please note that we have not yet been accepted and we won't know if the project will be part of GSoC until March the 2nd***.  These projects could also be worked on outside GSoC.
 
 ## Information for students
 If we get accepted in the programme, we will provide more instructions on how to apply for this particular project (in addition to GSoC student application guidelines). You can contact us through the [Open Source group](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev) if you should have any questions about projects and the application process, but please wait until we know if the project is accepted (March 2nd, 2015). If you'd like to volunteer with us outside of GSoC, please follow our [getting started] (http://appinventor.mit.edu/appinventor-sources/#gettingStarted) instructions in our main site.
