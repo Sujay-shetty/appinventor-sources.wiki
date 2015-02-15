@@ -80,7 +80,7 @@ A number of improvements for the Designer view. This part of the system is built
 
 * Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
 
-* Mentor: Potentially [Jeff Schiller](https://github.com/jisqv) 
+* Mentor: Potentially [Jeff Schiller](https://github.com/jisqyv) 
 
 ### Alarms/Warnings for assets (size)
 
@@ -92,14 +92,14 @@ A number of improvements for the Designer view. This part of the system is built
 
 * Difficulty and estimated time: Easy; no more than a couple of weeks including testing.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jeff Schiller](https://github.com/jisqyv) 
 
 ### My Projects page (improvements)
-#### Organisation (folders)
+#### Organization (folders)
 
 * Brief explanation: The `My projects` page could do with a number of improvements, for instance, being able to sort projects within folders.
 
-* Expected results: A different number of options to organise projects in the `My Projects` page.
+* Expected results: A different number of options to organize projects in the `My Projects` page.
 
 * Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
 
@@ -144,7 +144,7 @@ The following [design](https://github.com/josmas/OurBricks_AppInventor/wiki/Live
 
 * Difficulty and estimated time: Easy; no more than a couple of weeks including testing.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Andrew McKinney](https://github.com/afmckinney).
 
 ### Improvements in ListView
 
@@ -156,7 +156,7 @@ The following [design](https://github.com/josmas/OurBricks_AppInventor/wiki/Live
 
 * Difficulty and estimated time: Easy; no more than a couple of weeks including testing.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Aubrey Colter](https://github.com/ajcolter) .
 
 ### Menu options
 
