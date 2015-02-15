@@ -1,5 +1,5 @@
 #Introduction
-We have applied for GSoC 15 and this is the list of projects we are proposing for the summer. **Please note that we have not yet been accepted and we won't know if the project will be part of GSoC until March the 2nd**, but this is a list of projects that could be worked on outside GSoC too.
+We have applied for GSoC 15 and this is the list of projects we are proposing for the summer. ***Please note that we have not yet been accepted and we won't know if the project will be part of GSoC until March the 2nd***, but this is a list of projects that could be worked on outside GSoC too.
 
 ## Information for students
 If we get accepted in the programme, we will provide more instructions on how to apply for this particular project (in addition to GSoC student application guidelines). You can contact us through the [Open Source group](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev) if you should have any questions about projects and the application process, but please wait until we know if the project is accepted (March 2nd, 2015). If you'd like to volunteer with us outside of GSoC, please follow our [getting started] (http://appinventor.mit.edu/appinventor-sources/#gettingStarted) instructions in our main site.
@@ -22,7 +22,9 @@ This is what you might expect from projects in the list below:
 #Projects list
 This is a list of potential projects; some of them might not be totally defined so some work will be expected around definition and fleshing out the ideas exposed in here.
 
-This list will not include smaller fixes or short improvements. As part of your onboarding you will probably start with one or two of the `bite-sized` issues in our [issues list](https://github.com/mit-cml/appinventor-sources/issues) before choosing a main project for the summer.
+This list will not include ***smaller fixes or short improvements***. As part of your onboarding you will probably start with one or two of the `bite-sized` issues in our [issues list](https://github.com/mit-cml/appinventor-sources/issues) before choosing a main project for the summer.
+
+Also note that there are a number of technologies that are not project-dependent, such as using git and gihub, apache ant, Google AppEngine, Android SDK tools such as adb, or IDEs such as Eclipse or IntelliJ. These technologies are used throughout the project and familiarity is expected, but will not be included in the *Knowledge Prerequisites* section for each project.
 
 ## Blocks Editor Projects
 A number of projects having to do with the App Inventor Blocks editor. The main language used in these projects is `JavaScript` and the `Google Closure` and `Blockly` libraries.
@@ -92,18 +94,22 @@ A number of improvements for the Designer view. This part of the system is built
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 #### Shortcuts for project actions
-It would be very useful to be able to download the sources or the apk directly from the projects page.
-* Brief explanation:
-* Expected results:
+
+* Brief explanation: It would be very useful to be able to download the sources or the apk directly from the projects page.
+
+* Expected results: A new layout for the `My Projects` page from which a new set of options for downloading different packages are shown. There's some initial work done on this so it could be expanded during the summer.
+
 * Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Undo for Designer
-Have an `undo` button for the designer. This would be connected to undo in the blocks.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Brief explanation: Have an `undo` button for the designer. This would be connected to undo in the blocks.
+
+* Expected results: A new option potentially in the `Project` menu and also working as a shortcut *(ctrl + z || cmd + z)* that allows to undo the latest actions in the designer. Note this will be connected with undo in the Designer too.
+
+* Knowledge Prerequisite: JavaScript and familiarity with the [Blockly](https://developers.google.com/blockly/) library for the blocks part, and Java and familiarity with [GWT](http://www.gwtproject.org/) for the designer part.
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
@@ -131,84 +137,96 @@ The following [design](https://github.com/josmas/OurBricks_AppInventor/wiki/Live
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Menu options
-Another highly asked for improvement is to allow to add menu options.
-* Brief explanation:
-* Expected results:
+
+* Brief explanation: Another highly asked for improvement is to allow to add [menu options](http://developer.android.com/guide/topics/ui/menus.html).
+
+* Expected results: This should be a new component that integrates a set of actions for the options menu and provides events that trigger when the added options are clicked on.
+
 * Knowledge Prerequisite: Java and familiarity with the [Android SDK](http://developer.android.com/index.html).
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Add components programmatically
-Currently components as `Sprites` have to be added to a `Canvas` to be able to use them. In situations like games, it would be a lot more useful if *Sprites* could be instantiated and created when needed.
-* Brief explanation:
-* Expected results: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html).
-* Knowledge Prerequisite:
+
+* Brief explanation: Currently components as `Sprites` have to be manually added to a `Canvas` to be able to use them. In situations like games, it would be a lot more useful if *Sprites* could be instantiated and created when needed. In Scratch this functionality is called [cloning](http://wiki.scratch.mit.edu/wiki/Cloning) and it would be a great starting point to see how cloning works to design a similar feature in App Inventor.
+
+* Expected results: An option for components to be instantiated from the blocks; note that this project would need a design proposal and some research and prototyping.
+
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html).
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ## Prototypes and Proofs of concept
 This is a list of more research oriented projects. They might not be merged into the main repository straight away, but prototyping projects are very important in Open Source.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
-
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Google cardboard SDK
-Research into the [cardboard SDK](https://developers.google.com/cardboard/) for virtual reality and see how it could be integrated into App Inventor.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Brief explanation: Research into the [cardboard SDK](https://developers.google.com/cardboard/) for virtual reality and see how it could be integrated into App Inventor.
+
+* Expected results: A report on the work done and some kind of working prototype that allows to create an app that uses the cardboard SDK. Note the research intensive nature of this project. You will probably work for a fair bit of the summer directly with the Android SDK before integrating that work into App Inventor.
+
+* Knowledge Prerequisite: Java and familiarity with the [Android SDK](http://developer.android.com/index.html).
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Wearables SDK
-Research into the [Android Wear](https://developer.android.com/wear/index.html) and see how it could be integrated into App Inventor.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Brief explanation: Research into the [Android Wear](https://developer.android.com/wear/index.html) and see how it could be integrated into App Inventor.
+
+* Expected results: A report on the work done and some kind of working prototype that allows to create an app that uses the wearables SDK. Note the research intensive nature of this project. You will probably work for a fair bit of the summer directly with the Android SDK before integrating that work into App Inventor.
+
+* Knowledge Prerequisite: Java and familiarity with the [Android SDK](http://developer.android.com/index.html).
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Internet of things
-Some research of the *wide* topic of [Internet of Things](http://en.wikipedia.org/wiki/Internet_of_Things) and see how it could be applied and integrated into App Inventor.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Brief explanation: Some research on the *wide* topic of [Internet of Things](http://en.wikipedia.org/wiki/Internet_of_Things) and see how it could be applied and integrated into App Inventor.
+
+* Expected results: A report on the work done and some kind of working prototype that allows to create an app that connects to some external hardware component connected to the Internet. Note the research intensive nature of this project.
+
+* Knowledge Prerequisite:  Java, familiarity with the [Android SDK](http://developer.android.com/index.html), and familiarity with hardware and embedded systems.
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Apache Cordova Integration
 > This is a really ambitious project, not for the faint of heart! 
 
-The integration could be done at different levels, but one that comes to mind right now is to create a parallel class to Form.java based on the Cordova WebViewer, as opposed to extending from Activity as Form does now. The user would have to choose if they want to create a normal App Inventor Screen or a Cordova Screen, and a number of components with their blocks would have to be created on top of the Cordova API.
+* Brief explanation: The integration could be done at different levels, but one that comes to mind right now is to create a parallel class to Form.java based on the Cordova WebViewer, as opposed to extending from Activity as Form does now. The user would have to choose if they want to create a normal App Inventor Screen or a Cordova Screen, and a number of components with their blocks would have to be created on top of the Cordova API.
 A big challenge for an intrepid developer (or a team, even!). If you want to discuss it, get in touch.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Expected results: A report on the work done and some kind of working prototype that allows to create a hybrid app that can be built with Cordova for different platforms (mainly Android and iOS). Note the research intensive nature of this project.
+
+* Knowledge Prerequisite: Java, familiarity with hybrid apps and [Apache Cordova](http://cordova.apache.org/), JavaScript, the Android SDK and the JavaScript Interface in Android's WebView. Familiarity with iOS development a plus.
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Full support for Background processes
-This is another BIG and ambitious project; currently App Inventor works on Android [Activities](http://developer.android.com/reference/android/app/Activity.html). There's been some current work to add support for background services (events that can get triggered even when the phone is not active), and that work can be continued during the summer.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Brief explanation: This is another BIG and ambitious project; currently App Inventor works on Android [Activities](http://developer.android.com/reference/android/app/Activity.html). There's been some current work to add support for background services (events that can get triggered even when the phone is not active), and that work can be continued during the summer.
+
+* Expected results: A new option in the Designer that allows to create some kind of background task or service. This should integrate seamlessly with the way current activities are created and should be straight forward to users (with little to none programming experience).
+
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html).
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### CDK (Component Developer Kit)
-This is an idea to allow contributors to create standalone components that can be uploaded dynamically to any server and used in apps. There's some initial work done on this that could be continued during the summer.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Brief explanation: This is an idea to allow contributors to create standalone components that can be uploaded dynamically to any server and used in apps. There's some initial work done on this that could be continued during the summer.
+
+* Expected results: A new option in the designer to upload your own components to be used in an app. The system should also take care of any dependencies that these new uploaded components generate in the system when they are exported (and imported on a different server).
+
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html). Familiarity with systems integration, release management, and systems architecture is a plus.
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Data sharing
-`TinyWebDB` is a good option to send data to the cloud, but it's quite difficult for most of out users to deploy the python script to app engine. There are two types of projects that could be done here, one would be to improve the functionality of *TinyWebDB*, focusing especially on ease of deployment. The other could be to add a service such as [cloud data](http://wiki.scratch.mit.edu/wiki/Cloud_Data) in *Scratch*.
-* Brief explanation:
-* Expected results:
-* Knowledge Prerequisite:
+
+* Brief explanation: `TinyWebDB` is a good option to send data to the cloud, but it's quite difficult for most of out users to deploy the python script to app engine. There are two types of projects that could be done here, one would be to improve the functionality of *TinyWebDB*, focusing especially on ease of deployment. The other could be to add a service such as [cloud data](http://wiki.scratch.mit.edu/wiki/Cloud_Data) in *Scratch*.
+
+* Expected results: a new way to store information in the cloud with the less possible burden to our users (a self hosting system would be preferred).
+
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html). Familiarity with microservices/webservices and hosting/deployment techniques is a plus.
 
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
