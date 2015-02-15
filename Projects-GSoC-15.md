@@ -1,78 +1,214 @@
 #Introduction
-We have applied for GSoC 15 and this is the list of projects we are proposing for the summer. Please note that we have not yet been accepted and we won't know if the project will be part of GSoC until March the second, but this is a list of projects that could be worked on outside GSoC
+We have applied for GSoC 15 and this is the list of projects we are proposing for the summer. **Please note that we have not yet been accepted and we won't know if the project will be part of GSoC until March the 2nd**, but this is a list of projects that could be worked on outside GSoC too.
+
+## Information for students
+If we get accepted in the programme, we will provide more instructions on how to apply for this particular project (in addition to GSoC student application guidelines). You can contact us through the [Open Source group](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev) if you should have any questions about projects and the application process, but please wait until we know if the project is accepted (March 2nd, 2015). If you'd like to volunteer with us outside of GSoC, please follow our [getting started] (http://appinventor.mit.edu/appinventor-sources/#gettingStarted) instructions in our main site.
+
+**IMPORTANT NOTE:** The definition of the projects in the list below assumes some familiarity with App Inventor. If you have never used the system, please go through some of the [tutorials](http://appinventor.mit.edu/explore/ai2/tutorials.html) to get used with the terminology used in the descriptions. As a pre-requisite to join the development team you will be asked to develop a non-trivial app with an App Inventor server running on your local machine. To get the server running you can follow the instructions in our [main github repo](https://github.com/mit-cml/appinventor-sources). If you have any questions regarding getting the server up and running you should first read our very detailed [guide](https://docs.google.com/document/pub?id=1Xc9yt02x3BRoq5m1PJHBr81OOv69rEBy8LVG_84j9jc), and if you come across any issues contact the [open source mailing list](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev).
+
+## Project definition
+This is what you might expect from projects in the list below:
+* Brief explanation: An explanation of what the project is about. Please note that this might be just an idea, and as part of your work in the project you will be defining and scoping the project.
+
+* Expected results: What would be expected from this particular project at the end of the summer. Again, this might not be super specific at this stage, and the expected results might change and be redefined during the summer.
+
+* Knowledge Prerequisite: A brief list of the technologies needed in order to work on this project.
+
+* Mentor: The currently active team member you will probably be working with during the summer (this can also change depending on which projects are chosen).
+
+
+---
 
 #Projects list
 This is a list of potential projects; some of them might not be totally defined so some work will be expected around definition and fleshing out the ideas exposed in here.
 
-This list will not include smaller fixes or short improvements. As part of your onboarding you will probably start with one of the `bite-sized` issues in our [issues list](https://github.com/mit-cml/appinventor-sources/issues) before choosing a main project for the summer.
+This list will not include smaller fixes or short improvements. As part of your onboarding you will probably start with one or two of the `bite-sized` issues in our [issues list](https://github.com/mit-cml/appinventor-sources/issues) before choosing a main project for the summer.
 
 ## Blocks Editor Projects
+A number of projects having to do with the App Inventor Blocks editor. The main language used in these projects is `JavaScript` and the `Google Closure` and `Blockly` libraries.
 
 ### Organising code in the Blocks editor
-Currently there is only one main workspace for blocks that they all share. It would be a lot easier to work with bigger projects if there was a way to organise blocks, either by feature, or in folders, or in some other ways.
+
+* Brief explanation: Currently there is only one main workspace and all blocks will share that. This can be a limitation when the number of blocks grows. It would be a lot easier to work with bigger projects if there was a way to organise blocks, either by feature, or in folders, or in some other ways.
+
+* Expected results: Coding an easy way to organise code in the blocks editor. The contributor will also have to design the way that this organisation will happen. There might be sub-projects and it could be possible to have more than one person working on this project.
+
+* Knowledge Prerequisite: JavaScript and familiarity with the [Blockly](https://developers.google.com/blockly/) library.
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Searching blocks in the Blocks editor
-When working on bigger projects, it can be rather difficult to find blocks. A way of searching and focusing on certain blocks would be very useful.
+
+* Brief explanation: When working on bigger projects, it can be rather difficult to find blocks. A way of searching and focusing on certain blocks would be very useful. Some prototyping work has already been done for this project, so that work could be continued during the summer.
+
+* Expected results: A new way to filter blocks in the editor by the means of a searching box or similar placed in the workspace. The details of the solution will be fleshed out as part of the project (a few mockups are expected to be discussed before any coding is done).
+
+* Knowledge Prerequisite: JavaScript and familiarity with the [Blockly](https://developers.google.com/blockly/) library.
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Undo for Blocks editor
-Have an `undo` button for the blocks editor. This would be connected to undo in the designer.
+
+* Brief explanation: Have an `undo` option for the blocks editor. This would be connected to undo in the designer.
+
+* Expected results: A new option potentially in the `Project` menu and also working as a shortcut *(ctrl + z || cmd + z)* that allows to undo the latest actions in the blocks editor. Note this will be connected with undo in the Designer too.
+
+* Knowledge Prerequisite: JavaScript and familiarity with the [Blockly](https://developers.google.com/blockly/) library for the blocks part, and Java and familiarity with [GWT](http://www.gwtproject.org/) for the designer part.
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ## Designer Projects
-A number of improvements for the Designer view.
+A number of improvements for the Designer view. This part of the system is built mainly with Java using [GWT](http://www.gwtproject.org/).
 
 ### Multiple file uploads
-The current designer only allows uploading one asset at a time. If you need to upload 10 images, you need to do the process 10 times. It would be a much better experience to be able to upload a number of assets in one go.
+
+* Brief explanation: The current designer only allows uploading one asset at a time. If you need to upload 10 images, you need to do the process 10 times. It would be a much better experience to be able to upload a number of assets in one go.
+
+* Expected results: An improvement in the currently existing `file chooser` that allows multiple uploads for assets.
+
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Alarms/Warnings for assets (size)
-There's a current 5MB limit for apps so uploading assets that add up to close to that limit should generate warnings for the user.
 
-### My projects page (improvements)
+* Brief explanation: There's a current 5MB limit for apps so uploading assets that add up to close to that limit should generate warnings for the user.
+
+* Expected results: A number of pop ups that warn the user when they are reaching the current 5MB limit when uploading assets.
+
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+
+### My Projects page (improvements)
 #### Organisation (folders)
-The `My projects` page could do with a number of improvements, for instance, being able to sort projects within folders.
+
+* Brief explanation: The `My projects` page could do with a number of improvements, for instance, being able to sort projects within folders.
+
+* Expected results: A different number of options to organise projects in the `My Projects` page.
+
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+
 #### Shortcuts for project actions
 It would be very useful to be able to download the sources or the apk directly from the projects page.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Undo for Designer
 Have an `undo` button for the designer. This would be connected to undo in the blocks.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ## Component Projects
 
 ### Augmented Reality apps with the canvas component
-Adding a feed for the camera without using the camera app in the device could provide a way of creating Augmented reality apps.
+
+* Brief explanation: Adding a feed for the camera without using the camera app in the device could provide a way of creating Augmented reality apps.
 The following [design](https://github.com/josmas/OurBricks_AppInventor/wiki/Live-Feed-Design) could be a head start for anyone wanting to take on this project.
 
+* Expected results: An improved camera component that allows to use the camera feed to grab a feed in real time and superimpose other elements in the screen.
+
+* Knowledge Prerequisite: Java and familiarity with the [Android SDK](http://developer.android.com/index.html).
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+
 ### Improvements in ListView
-Adding different layouts for list views is one of the most asked for improvement from users.
+
+* Brief explanation: Adding different layouts for list views is one of the most asked for improvement from users.
+
+* Expected results: New options in the `ListView` component to make its layout more flexible (for instance adding icons, text, pictures, and so forth).
+
+* Knowledge Prerequisite: Java and familiarity with the [Android SDK](http://developer.android.com/index.html).
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Menu options
 Another highly asked for improvement is to allow to add menu options.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite: Java and familiarity with the [Android SDK](http://developer.android.com/index.html).
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Add components programmatically
 Currently components as `Sprites` have to be added to a `Canvas` to be able to use them. In situations like games, it would be a lot more useful if *Sprites* could be instantiated and created when needed.
+* Brief explanation:
+* Expected results: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html).
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ## Prototypes and Proofs of concept
 This is a list of more research oriented projects. They might not be merged into the main repository straight away, but prototyping projects are very important in Open Source.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Google cardboard SDK
 Research into the [cardboard SDK](https://developers.google.com/cardboard/) for virtual reality and see how it could be integrated into App Inventor.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Wearables SDK
 Research into the [Android Wear](https://developer.android.com/wear/index.html) and see how it could be integrated into App Inventor.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Internet of things
 Some research of the *wide* topic of [Internet of Things](http://en.wikipedia.org/wiki/Internet_of_Things) and see how it could be applied and integrated into App Inventor.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Apache Cordova Integration
 > This is a really ambitious project, not for the faint of heart! 
 
 The integration could be done at different levels, but one that comes to mind right now is to create a parallel class to Form.java based on the Cordova WebViewer, as opposed to extending from Activity as Form does now. The user would have to choose if they want to create a normal App Inventor Screen or a Cordova Screen, and a number of components with their blocks would have to be created on top of the Cordova API.
 A big challenge for an intrepid developer (or a team, even!). If you want to discuss it, get in touch.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Full support for Background processes
 This is another BIG and ambitious project; currently App Inventor works on Android [Activities](http://developer.android.com/reference/android/app/Activity.html). There's been some current work to add support for background services (events that can get triggered even when the phone is not active), and that work can be continued during the summer.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### CDK (Component Developer Kit)
 This is an idea to allow contributors to create standalone components that can be uploaded dynamically to any server and used in apps. There's some initial work done on this that could be continued during the summer.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ### Data sharing
 `TinyWebDB` is a good option to send data to the cloud, but it's quite difficult for most of out users to deploy the python script to app engine. There are two types of projects that could be done here, one would be to improve the functionality of *TinyWebDB*, focusing especially on ease of deployment. The other could be to add a service such as [cloud data](http://wiki.scratch.mit.edu/wiki/Cloud_Data) in *Scratch*.
+* Brief explanation:
+* Expected results:
+* Knowledge Prerequisite:
+
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
