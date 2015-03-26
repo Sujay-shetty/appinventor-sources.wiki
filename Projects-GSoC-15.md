@@ -57,7 +57,7 @@ Several projects involve the App Inventor Blocks editor. The main language used 
 
 * Difficulty and estimated time: Medium; this would be a several week project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas), [Hal Abelson](https://github.com/halatmit), and/or [Lyn Turbak](https://github.com/fturbak).
 
 ### Undo for Blocks editor
 
