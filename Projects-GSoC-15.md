@@ -1,16 +1,20 @@
+#GSoC 2016
+
+#Note
+This page is referenced as Projects-GSoC-15 but really is about GsOC
+2016. The original projects page for 2015 can be found at
+[Projects-GsoC-15.old](Projects-GSoC-15-old).
+
 #Introduction
-We have been accepted for GSoC 15 and we will be accepting applications within the timeframe allocated by the organization (please consult the [GSoC 15 website](https://www.google-melange.com/gsoc/events/google/gsoc2015) for details).
+
+Please apply for GsOC 2016 through Google’s Site [GSoC 16 Website](https://summerofcode.withgoogle.com/get-started/).
+
+We have been applied for GSoC 16 and if we are accepted, we will accept applications within the timeframe allocated by Google (please consult the [GSoC 16 website](https://summerofcode.withgoogle.com/get-started/) for details).
+
 This is the list of projects we are proposing for the summer; you can choose one or more projects from the list, or come up with your own project. Also note that these projects could be worked on outside GSoC if you would like to volunteer during the summer.
 
-## Information for students
-### How to apply
-Follow [these instructions](https://docs.google.com/document/d/1V3LZbGz7spmRkdDMexDBHoh_hvt7wz0ZzDEHr5s4t0s/pub) to apply. Also note that you will have to go through the normal application in the [GSoC website](https://www.google-melange.com/gsoc/events/google/gsoc2015) and register yourself as a student.
+# Potential Projects
 
-If you have any questions, you can contact us through the [Open Source group](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev) if you should have any questions about projects and the application process. If you'd like to volunteer with us outside of GSoC, please follow our [getting started] (http://appinventor.mit.edu/appinventor-sources/#gettingStarted) instructions in our main site.
-
-**IMPORTANT NOTE:** The definition of the projects in the list below assumes some familiarity with App Inventor. If you have never used the system, please go through some of the [tutorials](http://appinventor.mit.edu/explore/ai2/tutorials.html) to get used with the terminology used in the descriptions. As a prerequisite to joining the development team you will be asked to develop a non-trivial app with an App Inventor server running on your local machine. To get the server running you can follow the instructions in our [main github repo](https://github.com/mit-cml/appinventor-sources). If you have any questions regarding getting the server up and running you should first read our very detailed [guide](https://docs.google.com/document/pub?id=1Xc9yt02x3BRoq5m1PJHBr81OOv69rEBy8LVG_84j9jc), and if you come across any issues contact the [open source mailing list](https://groups.google.com/forum/#!forum/app-inventor-open-source-dev).
-
-## Project definition
 This is what you might expect from projects in the list below:
 * Brief explanation: An explanation of what the project is about. Please note that this might be just an idea, and as part of your work in the project you will be defining and scoping the project.
 
@@ -30,22 +34,10 @@ This is a list of potential projects; some of them might not be totally defined 
 
 This list will not include ***smaller fixes or short improvements***. As part of your onboarding you will probably start with one or two of the `bite-sized` issues in our [issues list](https://github.com/mit-cml/appinventor-sources/issues) before choosing a main project for the summer.
 
-Also note that there are a number of technologies that are not project-dependent, such as using git and gihub, apache ant, Google AppEngine, Android SDK tools such as adb, or IDEs such as Eclipse or IntelliJ. These technologies are used throughout the project and familiarity is expected, but will not be included in the *Knowledge Prerequisites* section for each project.
+Also note that there are a number of technologies that are not project-dependent, such as using git and GitHub, apache ant, Google AppEngine, Android SDK tools such as adb, or IDEs such as Eclipse or IntelliJ. These technologies are used throughout the project and familiarity is expected, but will not be included in the *Knowledge Prerequisites* section for each project.
 
 ## Blocks Editor Projects
 Several projects involve the App Inventor Blocks editor. The main language used in these projects is `JavaScript` with the `Google Closure` and `Blockly` libraries.
-
-### Organizing code in the Blocks editor
-
-* Brief explanation: Currently there is only one main workspace and all blocks will share that. This can be a limitation when the number of blocks grows. It would be a lot easier to work with bigger projects if there was a way to organize blocks, either by feature, or in folders, or in some other ways.
-
-* Expected results: Implement an easy way to organize code in the blocks editor. The contributor will also have to design the way that this organization will happen. There might be sub-projects and it could be possible to have more than one person working on this project.
-
-* Knowledge Prerequisite: JavaScript and familiarity with the [Blockly](https://developers.google.com/blockly/) library.
-
-* Difficulty and estimated time: Medium; this would be a whole summer project.
-
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas), [Hal Abelson](https://github.com/halatmit), [Andrew McKinney](https://github.com/afmckinney), [Lyn Turbak](https://github.com/fturbak).
 
 ### Searching blocks in the Blocks editor
 
@@ -57,7 +49,8 @@ Several projects involve the App Inventor Blocks editor. The main language used 
 
 * Difficulty and estimated time: Medium; this would be a several week project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas), [Hal Abelson](https://github.com/halatmit), and/or [Lyn Turbak](https://github.com/fturbak).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas),
+  [Hal Abelson](https://github.com/halatmit), and/or [Jeff Schiller](https://github.com/jisqyv).
 
 ### Undo for Blocks editor
 
@@ -83,18 +76,6 @@ A number of improvements for the Designer view. This part of the system is built
 * Difficulty and estimated time: Easy; no more than a couple of weeks including testing.
 
 * Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
-
-* Mentor: Potentially [Jeff Schiller](https://github.com/jisqyv) 
-
-### Alarms/Warnings for assets (size)
-
-* Brief explanation: There's a current 5MB limit for apps so uploading assets that add up to close to that limit should generate warnings for the user.
-
-* Expected results: A number of pop ups that warn the user when they are reaching the current 5MB limit when uploading assets.
-
-* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/).
-
-* Difficulty and estimated time: Easy; no more than a couple of weeks including testing.
 
 * Mentor: Potentially [Jeff Schiller](https://github.com/jisqyv) 
 
@@ -136,19 +117,6 @@ A number of improvements for the Designer view. This part of the system is built
 * Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit).
 
 ## Component Projects
-
-### Augmented Reality apps with the canvas component
-
-* Brief explanation: Adding a feed for the camera without using the camera app in the device could provide a way of creating Augmented reality apps.
-The following [design](https://github.com/josmas/OurBricks_AppInventor/wiki/Live-Feed-Design) could be a head start for anyone wanting to take on this project.
-
-* Expected results: An improved camera component that allows to use the camera feed to grab a feed in real time and superimpose other elements in the screen.
-
-* Knowledge Prerequisite: Java and familiarity with the [Android SDK](http://developer.android.com/index.html).
-
-* Difficulty and estimated time: Easy; no more than a couple of weeks including testing.
-
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Andrew McKinney](https://github.com/afmckinney).
 
 ### Improvements in ListView
 
@@ -249,28 +217,57 @@ A big challenge for an intrepid developer (or a team, even!). If you want to dis
 
 * Difficulty and estimated time: Hard; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Jeff Schiller](https://github.com/kisqyv).
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Jeff Schiller](https://github.com/jisqyv).
 
-### CDK (Component Developer Kit)
+### CDK (Component Developer Kit) Enhancements
 
-* Brief explanation: This is an idea to allow contributors to create standalone components that can be uploaded dynamically to any server and used in apps. There's some initial work done on this that could be continued during the summer.
+* Brief explanation: Last Summer’s GsOC added the Component
+  Developer’s Kit to App Inventor. This facility provides for loading
+  externally developed components into App Inventor. However this work
+  is currently limited in scope. In particular only components that
+  have no visible UI elements can be added. We would like to extend
+  the CDK capabilities to include extensions with UI
+  elements. Extensions are currently only available in English. We
+  would like an enhancement to that extension writers can provide
+  strings in other languages as well, as is the case with builtin components.
 
-* Expected results: A new option in the designer to upload your own components to be used in an app. The system should also take care of any dependencies that these new uploaded components generate in the system when they are exported (and imported on a different server).
+* Expected results: The ability to build and add extensions with text
+  in non-English languages as well as access to UI elements.
 
-* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html). Familiarity with systems integration, release management, and systems architecture is a plus.
+* Knowledge Prerequisite: Java and familiarity with
+  [GWT](http://www.gwtproject.org/) and the [Android
+  SDK](http://developer.android.com/index.html). Familiarity with
+  systems integration, release management, and systems architecture is
+  a plus.
 
 * Difficulty and estimated time: Hard; this would be a whole summer project.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Hal Abelson](https://github.com/halatmit) and/or [Andrew McKinney](https://github.com/afmckinney)
+* Mentor: Potentially [Jose Dominguez](https://github.com/josmas)
+  and/or [Hal Abelson](https://github.com/halatmit),  [Andrew
+  McKinney](https://github.com/afmckinney) and/or [Jeff Schiller](https://github.com/jisqyv)
 
-### Data sharing
 
-* Brief explanation: `TinyWebDB` is a good option to send data to the cloud, but it's quite difficult for most of out users to deploy the python script to app engine. There are two types of projects that could be done here, one would be to improve the functionality of *TinyWebDB*, focusing especially on ease of deployment. The other could be to add a service such as [cloud data](http://wiki.scratch.mit.edu/wiki/Cloud_Data) in *Scratch*.
+###Extensions
 
-* Expected results: a new way to store information in the cloud with the less possible burden to our users (a self hosting system would be preferred).
+* Brief Explanation: As described in the previous project, we now have
+  the ability to add external extensions to App Inventor. We would
+  like to host a library of potential extensions that people might
+  want to add to their projects. This might include extensions that
+  use Bluetooth Low Energy to interface with the Internet of
+  Things. Remote sensors, Arduino’s or other external devices that
+  someone might want to interact with from their phone or tablet.
 
-* Knowledge Prerequisite: Java and familiarity with [GWT](http://www.gwtproject.org/) and the [Android SDK](http://developer.android.com/index.html). Familiarity with microservices/webservices and hosting/deployment techniques or solutions (back end development) is a plus.
+* Expected results: A working extension that performs a useful task
+  that can be loaded into App Inventor.
 
-* Difficulty and estimated time: Medium; this would be a half a summer project.
+* Knowledge Prerequisite: Java and familiarity the [Android
+  SDK](http://developer.android.com/index.html). Knowledge of any
+  devices you might want to interface with.
 
-* Mentor: Potentially [Jose Dominguez](https://github.com/josmas) and/or [Jeff Schiller](https://github.com/jisqyv).
+* Difficulty and estimated time: Moderate; The exact amount of work
+  will depend on the complexity of the proposed extension.
+
+* Mentor: Potentially [Jeff Schiller](https://github.com/jisqyv).
+
+
+
